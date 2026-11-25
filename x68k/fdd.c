@@ -85,7 +85,7 @@ static int GetDiskType(char* file)
 	return ret;
 }
 
-static uint32_t FASTCALL FDD_Int(uint8_t irq)
+uint32_t FASTCALL FDD_Int(uint8_t irq)
 {
 	IRQH_IRQCallBack(irq);
 	if ( irq==1 )

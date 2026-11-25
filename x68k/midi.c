@@ -149,7 +149,7 @@ int MIDI_StateAction(StateMem *sm, int load, int data_only)
 }
 
 
-static uint32_t FASTCALL MIDI_Int(uint8_t irq)
+uint32_t FASTCALL MIDI_Int(uint8_t irq)
 {
 	IRQH_IRQCallBack(irq);
 	if ( irq==4 )

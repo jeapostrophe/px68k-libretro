@@ -1718,6 +1718,9 @@ int StateAction(StateMem *sm, int load, int data_only)
    ret &= MIDI_StateAction(sm, load, data_only);
    ret &= OPM_StateAction(sm, load, data_only);
 
+   if (load)
+      IRQH_StateLoaded();
+
    return ret;
 }
 

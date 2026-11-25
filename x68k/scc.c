@@ -46,7 +46,7 @@ int SCC_StateAction(StateMem *sm, int load, int data_only)
 	return ret;
 }
 
-static uint32_t FASTCALL SCC_Int(uint8_t irq)
+uint32_t FASTCALL SCC_Int(uint8_t irq)
 {
    IRQH_IRQCallBack(irq);
    if ( (irq==5)&&(!(SCC_RegsB[9]&2)) )

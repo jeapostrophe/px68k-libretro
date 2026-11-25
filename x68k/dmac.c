@@ -15,7 +15,7 @@ static int DMA_IntCH = 0;
 static int DMA_LastInt = 0;
 static int (*IsReady[4])(void) = { 0, 0, 0, 0 };
 
-static uint32_t FASTCALL DMA_Int(uint8_t irq);
+uint32_t FASTCALL DMA_Int(uint8_t irq);
 
 #define DMAINT(ch)     if ( DMA[ch].CCR&0x08 )	{ DMA_IntCH |= (1<<ch); IRQH_Int(3, &DMA_Int); }
 #define DMAERR(ch,err) DMA[ch].CER  = err; \
@@ -123,7 +123,7 @@ static void DMA_SetReadyCB(int ch, int (*func)(void))
 	if ( (ch>=0)&&(ch<=3) ) IsReady[ch] = func;
 }
 
-static uint32_t FASTCALL DMA_Int(uint8_t irq)
+uint32_t FASTCALL DMA_Int(uint8_t irq)
 {
 	uint32_t ret = 0xffffffff;
 	int bit = 0;
