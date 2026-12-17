@@ -33,9 +33,9 @@
 #include "x68k/sram.h"
 #include "x68k/sysport.h"
 #include "x68k/x68kmemory.h"
+#include "x68k/rt_clock.h"
 #ifndef NO_MERCURY
 #include "x68k/mercury.h"
-#include "x68k/rt_clock.h"
 #endif
 #include "x68k/mfp.h"
 #include "x68k/gvram.h"
