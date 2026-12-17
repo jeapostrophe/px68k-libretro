@@ -46,6 +46,9 @@ uint8_t FASTCALL RTC_Read(uint32_t adr)
    time_t t      = rt_clock_wall == RT_CLOCK_HOST ? time(NULL) : (time_t)rt_clock_wall;
    struct tm *tm = rt_clock_wall == RT_CLOCK_HOST ? localtime(&t) : gmtime(&t);
 
+   if (!tm) /* a time the C library cannot break down (MSVC's, before 1970): no clock */
+      return 0;
+
    adr          &= 0x1f;
    if (!(adr & 1))
       return 0;
