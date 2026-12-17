@@ -4,8 +4,11 @@
 
 #include "common.h"
 #include "mfp.h"
+#include "rt_clock.h"
 
 #include <time.h>
+
+int64_t rt_clock_wall = RT_CLOCK_HOST;
 
 static uint8_t	RTC_Regs[2][16];
 static uint8_t	RTC_Bank  = 0;
@@ -40,8 +43,8 @@ void RTC_Init(void)
 
 uint8_t FASTCALL RTC_Read(uint32_t adr)
 {
-   time_t t      = time(NULL);
-   struct tm *tm = localtime(&t);
+   time_t t      = rt_clock_wall == RT_CLOCK_HOST ? time(NULL) : (time_t)rt_clock_wall;
+   struct tm *tm = rt_clock_wall == RT_CLOCK_HOST ? localtime(&t) : gmtime(&t);
 
    adr          &= 0x1f;
    if (!(adr & 1))

@@ -35,6 +35,7 @@
 #include "x68k/x68kmemory.h"
 #ifndef NO_MERCURY
 #include "x68k/mercury.h"
+#include "x68k/rt_clock.h"
 #endif
 #include "x68k/mfp.h"
 #include "x68k/gvram.h"
@@ -2636,3 +2637,10 @@ void retro_run(void)
    video_cb(videoBuffer, retrow, retroh, /*retrow*/ 800 << 1);
 }
 
+/* retro-trainer's clock (x68k/rt_clock.h): the wall clock the emulated machine reads from now on,
+   seconds since 1970-01-01 00:00:00 of its civil time; RT_CLOCK_HOST gives the host's back. Not
+   part of the libretro API. */
+RETRO_API void rt_clock_set(int64_t wall)
+{
+   rt_clock_wall = wall;
+}
